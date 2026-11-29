@@ -1,50 +1,21 @@
 ---
-import NumberedSectionHeader from "./NumberedSectionHeader.astro";
+import SectionHeading from "./SectionHeading.astro";
+import BookCover from "./BookCover.astro";
 import { books } from "~/data/books";
 
-const shelfPreview = books.slice(0, 5);
-const pad2 = (n: number) => String(n).padStart(2, "0");
-const genericTags = new Set([
-  "general",
-  "fiction",
-  "nonfiction",
-  "electronic books",
-]);
-const displayTag = (tags: string[]) =>
-  tags.find((tag) => !genericTags.has(tag.toLowerCase())) ?? tags[0] ?? "—";
+const preview = books.slice(0, 6);
 ---
 
-<section
-  id="books"
-  class="scroll-mt-8 min-h-[100svh] border-t border-border px-16 py-30 md:min-h-screen max-md:px-5 max-md:py-16"
->
-  <NumberedSectionHeader num="03" title="Bookshelf" kicker="reading" />
-  <div>
-    {
-      shelfPreview.map((b, i) => (
-        <div class="grid items-baseline border-t border-border-soft py-4.5 md:grid-cols-[60px_1fr_1fr_auto] md:gap-8 max-md:grid-cols-[34px_minmax(0,1fr)] max-md:gap-x-3 max-md:gap-y-1 max-md:py-4">
-          <div class="font-mono text-label text-muted max-md:pt-1">
-            {pad2(i + 1)}
-          </div>
-          <div class="text-h3-sm text-foreground max-md:leading-[1.2]">
-            {b.title}
-          </div>
-          <div class="font-mono text-caption text-foreground-light max-md:col-start-2 max-md:text-label">
-            {b.author}
-          </div>
-          <div class="font-mono text-label uppercase tracking-[1px] text-muted max-md:col-start-2 max-md:text-label-xs">
-            {displayTag(b.tags)}
-          </div>
-        </div>
-      ))
-    }
-  </div>
-  <div class="mt-7 max-md:mt-5">
-    <a
-      href="/bookshelf"
-      class="no-underline-anim font-mono text-caption uppercase tracking-[1px] text-accent hover:text-accent-dark"
-    >
-      full shelf →
-    </a>
+<section aria-labelledby="books">
+  <SectionHeading
+    id="books"
+    title="Books"
+    more={{ label: `The whole shelf (${books.length})`, href: "/bookshelf" }}
+  />
+  <p class="m-0 mb-8 text-ink-soft">
+    A few I keep coming back to, or that changed how I think.
+  </p>
+  <div class="grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-6 sm:gap-x-5">
+    {preview.map((book) => <BookCover book={book} sizes="(max-width: 640px) 30vw, 110px" />)}
   </div>
 </section>

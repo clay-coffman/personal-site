@@ -1,0 +1,65 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import PageIntro from "~/components/PageIntro.astro";
+import { profileData } from "~/data/profile";
+import { externalLink } from "~/lib/format";
+
+const { projects, skills } = profileData;
+---
+
+<BaseLayout
+  title="Projects · Clay Coffman"
+  description="Small tools, dev-environment work, web infrastructure, and experiments around AI coding workflows."
+>
+  <PageIntro title="Projects">
+    <p>
+      I'm rebuilding technical depth in public: small tools, Linux and
+      dev-environment work, web infrastructure, and experiments around AI
+      coding workflows. Most of it runs on <a href="/homelab">a small server I keep</a>.
+    </p>
+  </PageIntro>
+
+  <ol class="m-0 flex list-none flex-col gap-14 p-0 max-sm:gap-11">
+    {
+      projects.map((p) => (
+        <li>
+          {p.eyebrow && (
+            <div class="text-label-sm mb-1.5 text-muted first-letter:uppercase">
+              {p.eyebrow.replace(/\s*\/\s*/g, " · ")}
+              {p.status && <span> · {p.status}</span>}
+            </div>
+          )}
+          <h2 class="text-heading m-0">
+            <a href={p.url} {...externalLink}>{p.title}</a>
+          </h2>
+          <p class="m-0 mt-3 text-ink-soft">{p.description}</p>
+          {p.terminal && (
+            <pre
+              aria-label={`Screenshot of ${p.title} in a terminal`}
+              class="mt-6 mb-0 overflow-x-auto rounded-[4px] bg-paper-deep px-5 py-4 font-mono text-[0.75rem] leading-[1.5] text-ink-soft"
+            >{p.terminal}</pre>
+          )}
+          {p.metadata && p.metadata.length > 0 && (
+            <div class="text-label-sm mt-4 text-muted">{p.metadata.join(" · ")}</div>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+
+  <hr class="my-16 max-sm:my-12" />
+
+  <section>
+    <h2 class="text-heading m-0 mb-8">What I work with</h2>
+    <dl class="m-0 grid gap-x-8 gap-y-4 sm:grid-cols-[9.5rem_1fr]">
+      {
+        Object.entries(skills).map(([category, items]) => (
+          <>
+            <dt class="text-label pt-1 text-muted">{category}</dt>
+            <dd class="m-0 max-sm:mb-2">{items.join(", ")}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+</BaseLayout>

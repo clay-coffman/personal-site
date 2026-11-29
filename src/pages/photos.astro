@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import Footer from "~/components/Footer.astro";
+import PageIntro from "~/components/PageIntro.astro";
 import { photos } from "~/data/photos";
 import { cdnImage, cdnSrcset } from "~/lib/cdnImage";
 
@@ -10,21 +10,13 @@ const GALLERY_SIZES =
 ---
 
 <BaseLayout
-  title="Clay Coffman — Photos"
-  description="Photos from Utah and wherever else I'm wandering."
+  title="Photos · Clay Coffman"
+  description="Photos from Utah and wherever else I've been wandering."
+  width="wide"
 >
-  <main class="px-16 py-16 max-md:px-5 max-md:py-12">
-    <div class="mb-12 max-md:mb-8">
-      <div
-        class="mb-3 font-mono text-label uppercase tracking-[2px] text-accent"
-      >
-        {photos.length} {photos.length === 1 ? "image" : "images"}
-      </div>
-      <h1 class="text-h1 m-0">Photos</h1>
-      <p class="mt-4 max-w-xl text-muted">
-        Photos from Utah and wherever else I'm wandering.
-      </p>
-    </div>
+  <PageIntro title="Photos">
+    <p>From Utah, and wherever else I've been wandering.</p>
+  </PageIntro>
     <div class="photo-gallery">
       {
         photos.map((ph) => {
@@ -104,8 +96,9 @@ const GALLERY_SIZES =
       .photo-item {
         margin: 0 0 1rem;
         break-inside: avoid;
-        background: var(--color-background-alt);
-        border: 1px solid var(--color-border);
+        background: var(--color-paper-deep);
+        border-radius: 3px;
+        overflow: hidden;
       }
       .photo-button {
         display: block;
@@ -128,8 +121,7 @@ const GALLERY_SIZES =
       }
       .photo-button:hover img,
       .photo-button:focus-visible img {
-        opacity: 0.9;
-        filter: brightness(1.05);
+        opacity: 0.92;
       }
       .photo-button:focus-visible {
         outline: 2px solid var(--color-accent, currentColor);
@@ -162,7 +154,7 @@ const GALLERY_SIZES =
         overflow: hidden;
       }
       .lightbox::backdrop {
-        background: rgba(10, 8, 5, 0.88);
+        background: rgba(20, 18, 15, 0.9);
         backdrop-filter: blur(4px);
       }
       .lightbox[open] {
@@ -177,10 +169,9 @@ const GALLERY_SIZES =
         width: auto;
         height: auto;
         object-fit: contain;
+        border-radius: 3px;
         box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
         cursor: default;
       }
     </style>
-  </main>
-  <Footer />
 </BaseLayout>

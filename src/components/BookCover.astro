@@ -1,0 +1,51 @@
+---
+import type { Book } from "~/data/books";
+import { cdnImage, cdnSrcset } from "~/lib/cdnImage";
+import { externalLink } from "~/lib/format";
+
+interface Props {
+  book: Book;
+  sizes: string;
+  /** Show title and author under the cover. */
+  caption?: boolean;
+}
+
+const { book, sizes, caption = false } = Astro.props;
+const href = book.slug ? `https://hardcover.app/books/${book.slug}` : null;
+const alt = book.author ? `${book.title} by ${book.author}` : book.title;
+const Wrapper = href ? "a" : "div";
+---
+
+<figure class="m-0">
+  <Wrapper
+    {...(href ? { href, ...externalLink } : {})}
+    title={alt}
+    class="plain block transition-transform duration-200 ease-out hover:-translate-y-0.5"
+  >
+    {
+      book.coverUrl ? (
+        <img
+          src={cdnImage(book.coverUrl, { width: 240 })}
+          srcset={cdnSrcset(book.coverUrl, [160, 240, 320, 480])}
+          sizes={sizes}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          class="cover"
+        />
+      ) : (
+        <div class="cover flex items-center p-3 text-center">
+          <span class="w-full text-[0.875rem] leading-snug text-ink-soft">{book.title}</span>
+        </div>
+      )
+    }
+  </Wrapper>
+  {
+    caption && (
+      <figcaption class="mt-3">
+        <div class="text-[0.9375rem] leading-snug">{book.title}</div>
+        <div class="text-label-sm mt-1 text-muted">{book.author}</div>
+      </figcaption>
+    )
+  }
+</figure>

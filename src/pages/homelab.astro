@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import Footer from "~/components/Footer.astro";
-import Icon from "~/components/Icon.astro";
+import PageIntro from "~/components/PageIntro.astro";
 import { homelab } from "~/data/homelab";
+import { externalLink } from "~/lib/format";
 
-const { host, blurb, services } = homelab;
+const { blurb, services } = homelab;
 
 // Group by category, preserving first-seen order.
 const categories: { name: string; services: typeof services }[] = [];
@@ -19,84 +19,38 @@ for (const service of services) {
 ---
 
 <BaseLayout
-  title="Clay Coffman — Homelab"
-  description="Services I self-host on my home/cloud server."
+  title="Homelab · Clay Coffman"
+  description="Services I self-host on my own server."
 >
-  <main class="px-16 py-16 max-md:px-5 max-md:py-12">
-    <div class="mb-12 max-md:mb-8">
-      <div
-        class="mb-3 font-mono text-label uppercase tracking-[2px] text-accent"
-      >
-        {services.length} {services.length === 1 ? "service" : "services"} ·
-        host <span class="text-foreground-light">{host}</span>
-      </div>
-      <h1 class="text-h1 m-0">Homelab</h1>
-      <p class="mt-4 max-w-xl text-muted">
-        {blurb}
-      </p>
-    </div>
+  <PageIntro title="Homelab">
+    <p>{blurb}</p>
+  </PageIntro>
 
-    {
-      categories.map((category) => (
-        <section class="mb-12 max-md:mb-8">
-          <div class="mb-5 border-b border-border-soft pb-2 font-mono text-label uppercase tracking-[2px] text-accent">
-            {category.name}
-          </div>
-          <div class="grid gap-8 md:grid-cols-3 max-md:grid-cols-1 max-md:gap-5">
-            {category.services.map((s) => (
-              <article class="border-t-2 border-accent py-6 text-foreground max-md:py-5">
-                <div class="mb-3 flex items-baseline justify-between gap-3">
-                  <h3 class="text-h3-sm m-0">{s.name}</h3>
-                  {!s.url && (
-                    <span class="shrink-0 bg-accent-soft px-2 py-0.5 font-mono text-label-xs uppercase tracking-[1px] text-accent">
-                      internal
-                    </span>
-                  )}
-                </div>
-                <p class="m-0 text-detail text-foreground-light">
-                  {s.description}
-                </p>
-                {s.tags && s.tags.length > 0 && (
-                  <div class="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-label-xs uppercase tracking-[1px] text-muted">
-                    {s.tags.map((t, i) => (
-                      <>
-                        {i > 0 && <span>·</span>}
-                        <span>{t}</span>
-                      </>
-                    ))}
-                  </div>
+  {
+    categories.map((category) => (
+      <section class="mb-16 last:mb-0 max-sm:mb-12">
+        <h2 class="text-heading m-0 mb-8">{category.name}</h2>
+        <ul class="m-0 flex list-none flex-col gap-9 p-0">
+          {category.services.map((s) => (
+            <li>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-6">
+                <h3 class="text-subhead m-0">
+                  {s.url ? <a href={s.url} {...externalLink}>{s.name}</a> : s.name}
+                </h3>
+                {s.upstream && (
+                  <a href={s.upstream} class="text-label-sm text-muted" {...externalLink}>
+                    Project site
+                  </a>
                 )}
-                <div class="mt-4 flex items-center justify-between gap-3 font-mono text-label uppercase tracking-[1px]">
-                  {s.url ? (
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="no-underline-anim flex items-center gap-1 text-accent hover:text-accent-dark"
-                    >
-                      <span>open</span>
-                      <Icon name="external-link" size={11} class="opacity-60" />
-                    </a>
-                  ) : (
-                    <span class="text-muted">no public url</span>
-                  )}
-                  {s.upstream && (
-                    <a
-                      href={s.upstream}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="no-underline-anim text-muted hover:text-accent"
-                    >
-                      upstream →
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      ))
-    }
-  </main>
-  <Footer />
+              </div>
+              <p class="text-small m-0 mt-1.5 text-ink-soft">{s.description}</p>
+              {s.tags && s.tags.length > 0 && (
+                <div class="text-label-sm mt-2 text-muted">{s.tags.join(" · ")}</div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
 </BaseLayout>

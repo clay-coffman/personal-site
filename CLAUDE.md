@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## Stack
 
-- Astro 5 (static output, no SSR)
+- Astro 7 (static output, no SSR), Node 24 (pinned in `.node-version`)
 - Tailwind CSS v4 via `@tailwindcss/vite`
 - MDX for blog posts (`@astrojs/mdx`)
 - TypeScript
@@ -136,17 +136,30 @@ icons/                       source SVGs for the sprite sheet
 
 ## Conventions
 
-- **Styling**: Tailwind v4 with custom `@utility` rules (`text-h1`, `text-h2`,
-  etc.) defined in `src/styles/app.css`. Dark mode via `prefers-color-scheme`
-  CSS variables — no JS toggle.
+- **Design**: paper and ink. Nanum Myeongjo (serif) carries the text; Instrument
+  Sans handles nav, dates, and labels; one muted clay accent (`--color-accent`)
+  for hover, the current page, and small marks. Narrow reading column by
+  default; `BaseLayout width="wide"` for the bookshelf and photo grids.
+- **Styling**: Tailwind v4. Colors and fonts are `@theme` tokens in
+  `src/styles/app.css` (`paper`, `ink`, `ink-soft`, `muted`, `rule`, `accent`);
+  type scale is custom `@utility` rules (`text-title`, `text-heading`,
+  `text-subhead`, `text-lede`, `text-small`, `text-label`). Base element styles
+  live in `@layer base` so utilities can override them. Dark mode overrides the
+  color tokens under `prefers-color-scheme`; no JS toggle.
+- **Hyphens**: Nanum Myeongjo draws `-` and `–` as wide Korean-style dashes, so
+  `app.css` defines a "Myeongjo Hyphen" face that takes just those characters
+  from Instrument Sans. Keep it first in `--font-serif`.
 - **Icons**: add an SVG to `icons/`, rebuild the sprite with
   `npm run build:icons`, consume via `<Icon name="your-icon" />` which emits
   `<svg><use href="/sprite.svg#id" /></svg>`.
 - **Interactivity**: prefer vanilla `<script>` blocks inside Astro components
-  over React islands. Examples: `MobileNav.astro`, `Scrollspy.astro`.
+  over React islands. Example: the photo lightbox in `pages/photos.astro`.
 - **SEO**: every page goes through `BaseLayout.astro`, which enforces `title`
   and `description` props at the type level. Canonical, OG, Twitter, and
   sitemap are handled there.
+- **Writing**: the `/writing` pages and RSS still build, but nothing links to
+  them while there is little writing. Re-add "Writing" to `SiteHeader.astro`
+  when that changes.
 - **Blog**: drafts (`draft: true` in frontmatter) are visible in dev, hidden
   in prod. RSS at `/rss.xml`. Syntax highlighting via Shiki dual-theme.
 - **Fonts**: self-hosted via `@fontsource` packages, imported in

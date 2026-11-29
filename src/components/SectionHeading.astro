@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  /** Optional "see more" link shown on the right, on the heading's baseline. */
+  more?: { label: string; href: string };
+  id?: string;
+}
+
+const { title, more, id } = Astro.props;
+---
+
+<div class="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+  <h2 id={id} class="text-heading m-0">{title}</h2>
+  {more && <a href={more.href} class="text-label text-ink-soft">{more.label}</a>}
+</div>

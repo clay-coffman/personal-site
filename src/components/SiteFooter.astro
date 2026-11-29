@@ -1,0 +1,33 @@
+---
+import { profileData } from "~/data/profile";
+
+const year = new Date().getFullYear();
+const links = [
+  { label: "Email", href: `mailto:${profileData.email}` },
+  { label: "LinkedIn", href: profileData.social.linkedin, external: true },
+  { label: "GitHub", href: profileData.social.github, external: true },
+];
+---
+
+<footer
+  class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-rule pt-7 pb-12"
+>
+  <p class="m-0 text-small text-muted">
+    {profileData.name}, {profileData.location} · {year}
+  </p>
+  <ul class="m-0 flex list-none gap-x-5 p-0">
+    {
+      links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            class="text-label text-ink-soft"
+            {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {l.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</footer>

@@ -1,80 +1,47 @@
 ---
-import NumberedSectionHeader from "./NumberedSectionHeader.astro";
+import SectionHeading from "./SectionHeading.astro";
 import { photos } from "~/data/photos";
 import { cdnImage, cdnSrcset } from "~/lib/cdnImage";
 
-const preview = photos.slice(0, 3);
-const [lead, ...supporting] = preview;
-const PREVIEW_WIDTHS = [400, 800];
-const LEAD_WIDTHS = [800, 1200, 1600];
-const PREVIEW_SIZES = "(max-width: 768px) 50vw, 33vw";
-const LEAD_SIZES = "(max-width: 768px) 100vw, 66vw";
+const [lead, ...rest] = photos.slice(0, 3);
+const alt = (year: number | null) => (year ? `Photo from ${year}` : "Photo");
 ---
 
-<section
-  id="photos"
-  class="scroll-mt-8 min-h-[100svh] border-t border-border px-16 py-30 md:min-h-screen max-md:px-5 max-md:py-16"
->
-  <NumberedSectionHeader
-    num="04"
+<section aria-labelledby="photos">
+  <SectionHeading
+    id="photos"
     title="Photos"
-    kicker={`${photos.length} images`}
+    more={{ label: `All ${photos.length} photos`, href: "/photos" }}
   />
-  <p class="text-section-copy mb-10 max-w-[820px] text-foreground-light max-md:mb-7">
-    Photos from Utah and wherever else I'm wandering.
-  </p>
+  <p class="m-0 mb-8 text-ink-soft">From Utah, and wherever else I've been.</p>
   {
     lead && (
-      <div class="grid gap-5 md:grid-cols-[2fr_1fr] max-md:gap-2.5">
-        <figure class="group relative m-0">
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <img
+          src={cdnImage(lead.url, { width: 1200 })}
+          srcset={cdnSrcset(lead.url, [800, 1200, 1600])}
+          sizes="(max-width: 704px) 100vw, 640px"
+          alt={alt(lead.year)}
+          width={lead.width}
+          height={lead.height}
+          loading="lazy"
+          decoding="async"
+          class="photo col-span-2 aspect-[3/2] object-cover"
+        />
+        {rest.map((ph) => (
           <img
-            src={cdnImage(lead.url, { width: 800 })}
-            srcset={cdnSrcset(lead.url, LEAD_WIDTHS)}
-            sizes={LEAD_SIZES}
-            alt={lead.year ? `Photo from ${lead.year}` : "Photo"}
-            width={lead.width}
-            height={lead.height}
+            src={cdnImage(ph.url, { width: 600 })}
+            srcset={cdnSrcset(ph.url, [400, 600, 800])}
+            sizes="(max-width: 704px) 50vw, 320px"
+            alt={alt(ph.year)}
+            width={ph.width}
+            height={ph.height}
             loading="lazy"
             decoding="async"
-            class="block aspect-[4/3] w-full border border-border bg-background-alt object-cover"
+            class="photo aspect-[3/2] object-cover"
           />
-          {lead.year && (
-            <figcaption class="mt-2 font-mono text-label-xs uppercase tracking-[1px] text-muted">
-              {lead.year}
-            </figcaption>
-          )}
-        </figure>
-        <div class="grid gap-5 max-md:grid-cols-2 max-md:gap-2.5">
-          {supporting.map((ph) => (
-            <figure class="m-0">
-              <img
-                src={cdnImage(ph.url, { width: 400 })}
-                srcset={cdnSrcset(ph.url, PREVIEW_WIDTHS)}
-                sizes={PREVIEW_SIZES}
-                alt={ph.year ? `Photo from ${ph.year}` : "Photo"}
-                width={ph.width}
-                height={ph.height}
-                loading="lazy"
-                decoding="async"
-                class="block aspect-[4/3] w-full border border-border bg-background-alt object-cover md:aspect-[4/5]"
-              />
-              {ph.year && (
-                <figcaption class="mt-2 font-mono text-label-xs uppercase tracking-[1px] text-muted max-md:mt-1.5">
-                  {ph.year}
-                </figcaption>
-              )}
-            </figure>
-          ))}
-        </div>
+        ))}
       </div>
     )
   }
-  <div class="mt-7 max-md:mt-5">
-    <a
-      href="/photos"
-      class="no-underline-anim font-mono text-caption uppercase tracking-[1px] text-accent hover:text-accent-dark"
-    >
-      all photos →
-    </a>
-  </div>
 </section>

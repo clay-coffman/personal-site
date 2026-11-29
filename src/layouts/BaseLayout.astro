@@ -1,20 +1,25 @@
 ---
-import "@fontsource/bebas-neue";
-import "@fontsource-variable/atkinson-hyperlegible-mono";
+import "@fontsource/nanum-myeongjo/latin-400.css";
+import "@fontsource/nanum-myeongjo/latin-700.css";
+import "@fontsource-variable/instrument-sans/wght.css";
 import "~/styles/app.css";
-import TopNav from "~/components/TopNav.astro";
+import SiteHeader from "~/components/SiteHeader.astro";
+import SiteFooter from "~/components/SiteFooter.astro";
 
 interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  /** "narrow" is a reading column; "wide" makes room for cover and photo grids. */
+  width?: "narrow" | "wide";
 }
 
-const { title, description, ogImage } = Astro.props;
+const { title, description, ogImage, width = "narrow" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const ogImageUrl = ogImage
   ? new URL(ogImage, Astro.site ?? Astro.url).href
   : null;
+const frame = width === "wide" ? "max-w-[72rem]" : "max-w-[44rem]";
 ---
 
 <!doctype html>
@@ -26,8 +31,8 @@ const ogImageUrl = ogImage
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content="index,follow" />
-    <meta name="theme-color" content="#f5efe2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a0f08" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1815" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
@@ -47,7 +52,12 @@ const ogImageUrl = ogImage
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <TopNav />
-    <slot />
+    <div class:list={["mx-auto px-6 sm:px-8", frame]}>
+      <SiteHeader />
+      <main class="pt-14 pb-20 max-sm:pt-10 max-sm:pb-14">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
   </body>
 </html>

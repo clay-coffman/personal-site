@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="mb-14 max-w-[40rem] max-sm:mb-10">
+  <h1 class="text-title m-0">{title}</h1>
+  {
+    Astro.slots.has("default") && (
+      <div class="mt-5 text-ink-soft [&_p]:m-0 [&_p+p]:mt-4">
+        <slot />
+      </div>
+    )
+  }
+</div>

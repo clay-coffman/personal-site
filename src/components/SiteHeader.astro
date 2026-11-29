@@ -1,0 +1,36 @@
+---
+const items = [
+  { label: "Experience", href: "/experience" },
+  { label: "Projects", href: "/projects" },
+  { label: "Books", href: "/bookshelf" },
+  { label: "Photos", href: "/photos" },
+  { label: "Homelab", href: "/homelab" },
+];
+
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+---
+
+<header
+  class="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pt-10 max-sm:pt-7"
+>
+  <a href="/" class="plain text-[1.875rem] leading-none text-ink hover:text-ink">
+    Clay<span class="text-accent">.</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0 max-sm:gap-x-5">
+      {
+        items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={path === item.href ? "page" : undefined}
+              class="text-label text-[0.9375rem] text-ink-soft aria-[current=page]:text-accent aria-[current=page]:decoration-current"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

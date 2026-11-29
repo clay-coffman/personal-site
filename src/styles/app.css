@@ -1,307 +1,216 @@
 @import "tailwindcss";
 
-@theme {
-  /* ---------- R5 Rust palette (light) ---------- */
-  --color-background: #f5efe2; /* paper */
-  --color-background-alt: #ede5d3; /* paperDeep */
-  --color-foreground: #1a0f08; /* ink */
-  --color-foreground-light: rgba(42, 28, 18, 0.88); /* inkSoft */
-  --color-muted: rgba(42, 28, 18, 0.68); /* inkMeta */
-  --color-border: rgba(50, 35, 25, 0.18); /* rule */
-  --color-border-soft: rgba(50, 35, 25, 0.1); /* ruleSoft */
-  --color-accent: #9a3412; /* rust */
-  --color-accent-dark: #7c2d12; /* rust-deeper for hover */
-  --color-accent-underline: rgba(154, 52, 18, 0.5);
-  --color-accent-soft: rgba(154, 52, 18, 0.12);
-
-  /* Fonts */
-  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular,
-    Menlo, monospace;
-  --font-heading: "Bebas Neue", Impact, sans-serif;
-
-  /* Sidebar */
-  --sidebar-width: 180px;
+/*
+ * Paper and ink. One serif (Nanum Myeongjo) carries the voice; one sans
+ * (Instrument Sans) handles small practical text: nav, dates, labels.
+ * A single muted clay accent shows up on hover, the current page, and a few
+ * small marks. Dark mode follows the device setting.
+ */
+/*
+ * Nanum Myeongjo is a Korean typeface whose hyphen is drawn as a long dash
+ * ("cc−notify"). This face lends it Instrument Sans's hyphen and en dash and nothing else;
+ * it sits first in the serif stack and only covers those code points.
+ * It reuses the file the sans already loads, so it costs no extra download.
+ */
+@font-face {
+  font-family: "Myeongjo Hyphen";
+  src: url("../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
+    format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+002D, U+2010-2011, U+2013;
 }
 
-/* Dark (rust) */
+@theme {
+  --color-paper: #f4f2ec;
+  --color-paper-deep: #ebe7de;
+  --color-ink: #24211d;
+  --color-ink-soft: #4d4740;
+  --color-muted: #736c61;
+  --color-rule: rgb(36 33 29 / 0.14);
+  --color-accent: #9c5434;
+
+  --font-serif: "Myeongjo Hyphen", "Nanum Myeongjo", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: #1a0f08;
-    --color-background-alt: #261810;
-    --color-foreground: #f5efe2;
-    --color-foreground-light: rgba(245, 239, 226, 0.75);
-    --color-muted: rgba(245, 239, 226, 0.55);
-    --color-border: rgba(245, 239, 226, 0.18);
-    --color-border-soft: rgba(245, 239, 226, 0.1);
-    --color-accent: #c2410c;
-    --color-accent-dark: #9a3412;
-    --color-accent-underline: rgba(194, 65, 12, 0.55);
-    --color-accent-soft: rgba(194, 65, 12, 0.15);
+    --color-paper: #1a1815;
+    --color-paper-deep: #23201c;
+    --color-ink: #ece6da;
+    --color-ink-soft: #cdc5b7;
+    --color-muted: #9a9183;
+    --color-rule: rgb(236 230 218 / 0.14);
+    --color-accent: #d4916f;
   }
 }
 
-/* Base */
-html,
-html body {
-  scroll-behavior: smooth;
+/* ---------- Base ---------- */
+/* Inside @layer base so Tailwind utilities (e.g. `plain`) can override it. */
+@layer base {
+
+  html {
+    color-scheme: light dark;
+    background-color: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    font-size: 1.1875rem; /* 19px; Nanum Myeongjo runs small */
+    line-height: 1.7;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (max-width: 640px) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+    transition:
+      color 150ms ease-out,
+      text-decoration-color 150ms ease-out;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+  }
 }
 
-body {
-  font-family: var(--font-mono);
-  font-size: 17px;
-  color: var(--color-foreground);
-  line-height: 1.6;
-  font-weight: 400;
-  background-color: var(--color-background);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ---------- Type scale ---------- */
+
+/* The big opening sentence on the home page. */
+@utility text-lede {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--color-ink-soft);
+  @media (max-width: 640px) {
+    font-size: 1.625rem;
+    line-height: 1.45;
+  }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  font-weight: 400;
-  color: var(--color-foreground);
-  letter-spacing: 1px;
+/* Page titles (one per page). */
+@utility text-title {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  @media (max-width: 640px) {
+    font-size: 2.125rem;
+  }
 }
 
-/* Links — rust with underline animation */
-a {
-  color: var(--color-accent);
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0% 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition:
-    background-size 0.2s ease-out,
-    color 0.2s ease-out;
-}
-
-a:hover {
-  color: var(--color-accent-dark);
-  background-size: 100% 1px;
-}
-
-.no-underline-anim {
-  background-image: none;
-  color: inherit;
-}
-
-.no-underline-anim:hover {
-  color: inherit;
-}
-
-/* Text utilities */
-@utility text-display {
-  font-family: var(--font-heading);
-  font-size: 5.5rem;
-  line-height: 0.9;
-  letter-spacing: 2px;
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-@utility text-h1 {
-  font-family: var(--font-heading);
-  font-size: 3.75rem; /* ~60px — design section headers */
-  line-height: 1;
-  letter-spacing: 1px;
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-@utility text-h2 {
-  font-family: var(--font-heading);
+/* Section headings. */
+@utility text-heading {
+  font-family: var(--font-serif);
   font-size: 2rem;
-  letter-spacing: 2px;
-  font-weight: 400;
-  text-transform: uppercase;
+  line-height: 1.2;
+  @media (max-width: 640px) {
+    font-size: 1.625rem;
+  }
 }
 
-@utility text-h3 {
-  font-family: var(--font-heading);
-  font-size: 1.5rem; /* ~24px — experience company, education institution */
-  letter-spacing: 1px;
-  line-height: 1.1;
-  font-weight: 400;
-  text-transform: uppercase;
+/* Item names inside lists: a company, a project, a service. */
+@utility text-subhead {
+  font-family: var(--font-serif);
+  font-size: 1.3125rem;
+  line-height: 1.35;
 }
 
-@utility text-h3-sm {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  letter-spacing: 1px;
-  line-height: 1.1;
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-@utility text-hero-lede {
-  font-family: var(--font-heading);
-  font-size: 2.75rem; /* 44px desktop — hero sentence */
-  line-height: 1.25;
-  letter-spacing: 0.5px;
-  font-weight: 400;
-  text-transform: none;
-}
-
-@utility text-section-lede {
-  font-family: var(--font-heading);
-  font-size: 1.625rem; /* 26px */
-  line-height: 1.5;
-  font-weight: 400;
-}
-
-@utility text-section-copy {
-  font-family: var(--font-heading);
-  font-size: 1.25rem; /* 20px */
-  line-height: 1.5;
-  font-weight: 400;
-}
-
-@utility text-list-title {
-  font-family: var(--font-heading);
-  font-size: 17px;
-  letter-spacing: 0.3px;
-}
-
-@utility text-card-title {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  line-height: 1.25;
-  letter-spacing: 0.3px;
-}
-
-@utility text-nav {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  letter-spacing: 1.5px;
-}
-
-@utility text-nav-mobile {
-  font-family: var(--font-heading);
-  font-size: 1.8rem;
-  letter-spacing: 2px;
-}
-
-@utility text-body {
+/* Secondary body copy. */
+@utility text-small {
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
-@utility text-detail {
-  font-size: 14.5px;
-  line-height: 1.55;
-}
-
+/* Practical sans text: nav, dates, tags, counts. */
 @utility text-label {
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+  font-variant-numeric: tabular-nums;
 }
 
-@utility text-label-xs {
-  font-size: 10px;
+@utility text-label-sm {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
-@utility text-caption {
-  font-size: 12px;
+/* Links that should not carry the default underline (cards, images). */
+@utility plain {
+  text-decoration-line: none;
 }
 
-@utility text-skill-label {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  letter-spacing: 1px;
+/* ---------- Pieces shared across pages ---------- */
+
+/* Book covers sit like real books: tight corners, a soft shadow. */
+@utility cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 2px 4px 4px 2px;
+  background-color: var(--color-paper-deep);
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.08),
+    0 8px 18px -10px rgb(0 0 0 / 0.35);
 }
 
-@utility link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0% 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition:
-    background-size 0.2s ease-out,
-    color 0.2s ease-out;
-}
-
-@utility link-underline-hover {
-  background-size: 100% 1px;
-}
-
-/* Rust-underlined noun links inside hero sentence */
-@utility link-noun {
-  color: var(--color-foreground);
-  border-bottom: 1px solid var(--color-accent-underline);
-  padding-bottom: 2px;
-  background-image: none;
-  transition: border-color 0.2s ease-out;
-}
-
-@utility link-noun-hover {
-  border-bottom-color: var(--color-accent);
-  color: var(--color-foreground);
-}
-
-/* Active sidebar nav link */
-[aria-current="true"] {
-  color: var(--color-accent);
-  opacity: 1;
-}
-
-/* Responsive heading sizes */
-@media (max-width: 991px) {
-  .text-display {
-    font-size: 4.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .text-display {
-    font-size: 3.5rem;
-  }
-
-  .text-h1 {
-    font-size: 2.25rem; /* 36px — design mobile section */
-  }
-
-  .text-h2 {
-    font-size: 1.75rem;
-  }
-
-  .text-h3 {
-    font-size: 1.25rem;
-  }
-
-  .text-h3-sm {
-    font-size: 1.125rem;
-  }
-
-  .text-hero-lede {
-    font-size: 1.625rem; /* 26px mobile */
-  }
-
-  .text-section-lede {
-    font-size: 1.25rem; /* 20px */
-  }
-
-  .text-section-copy {
-    font-size: 1rem; /* 16px */
-  }
-
-  .text-list-title {
-    font-size: 15px;
-  }
-
-  .text-detail {
-    font-size: 13.5px;
-  }
-}
-
-@media (max-width: 480px) {
-  .text-display {
-    font-size: 2.8rem;
-  }
+@utility photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  background-color: var(--color-paper-deep);
 }
