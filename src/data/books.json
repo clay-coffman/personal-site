@@ -20,16 +20,16 @@
     "author": "Paul Kalanithi",
     "authorSort": "Paul Kalanithi",
     "tags": [
-      "Biography",
       "Memoir",
-      "History",
+      "non-fiction",
+      "Biography",
       "Religion",
       "Biographies & Memoirs",
       "Health & Wellness",
       "Politics & Social Sciences",
-      "non-fiction",
       "Medicine",
-      "Read Next 2024"
+      "Read Next 2024",
+      "Sad"
     ],
     "coverUrl": "https://media.about-clay.com/covers/381825.jpg"
   },
@@ -561,11 +561,12 @@
       "Fantasy",
       "Science Fiction",
       "Dystopian",
+      "Islands > Fiction",
       "Classics",
-      "Journalists > Fiction",
       "Fairy tales",
       "Literary Fiction",
-      "Islands > Fiction"
+      "Classic literature",
+      "Journalists > Fiction"
     ],
     "coverUrl": "https://media.about-clay.com/covers/88703.jpg"
   },
@@ -578,7 +579,7 @@
     "tags": [
       "History",
       "Civilization",
-      "Kontinent - Gesellschaft - Entwicklung - Umweltfaktor - Vor- und Frühgeschichte",
+      "Sociology",
       "Science",
       "General",
       "reference",
@@ -782,10 +783,10 @@
     "tags": [
       "Historical",
       "Literary Fiction",
+      "Historical Fiction",
       "Classics",
       "Western",
       "Horror",
-      "Historical Fiction",
       "Genre Fiction",
       "General",
       "Literature & Fiction",
@@ -843,9 +844,9 @@
       "Personal Growth",
       "Self help",
       "Organizational behavior",
-      "Productivity",
       "Business & Economics",
-      "Business & Careers"
+      "Business & Careers",
+      "Productivity"
     ],
     "coverUrl": "https://media.about-clay.com/covers/428023.jpg"
   },
@@ -856,14 +857,14 @@
     "author": "David Foster Wallace",
     "authorSort": "David Foster Wallace",
     "tags": [
-      "Classics",
-      "Travel Writing & Commentary",
-      "Authors",
-      "Essays",
       "non-fiction",
+      "Essays",
+      "Authors",
       "Popular culture",
       "Narrativa",
-      "Literary Collections"
+      "Classics",
+      "Literary Collections",
+      "Travel Writing & Commentary"
     ],
     "coverUrl": "https://media.about-clay.com/covers/357434.jpg"
   },
@@ -879,7 +880,8 @@
       "Literary Collections",
       "Electronic books",
       "Conservatism & Liberalism",
-      "political science"
+      "political science",
+      "non-fiction"
     ],
     "coverUrl": "https://media.about-clay.com/covers/488920.jpg"
   },
@@ -979,15 +981,15 @@
     "authorSort": "David McCullough",
     "tags": [
       "History",
-      "War",
-      "american-history",
       "non-fiction",
+      "american-history",
       "Historical",
-      "[\"History\"",
+      "Classics",
       "\"non-fiction\"",
       "\"american-history\"",
-      "Classics",
-      "\"Historical\"]"
+      "\"Historical\"]",
+      "[\"History\"",
+      "War"
     ],
     "coverUrl": "https://media.about-clay.com/covers/295243.jpg"
   }
