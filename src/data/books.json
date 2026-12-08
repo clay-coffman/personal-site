@@ -419,13 +419,13 @@
       "History",
       "Science",
       "World",
-      "Civilization",
       "Anthropology",
       "Evolution",
+      "Civilization",
       "Biological sciences",
-      "Philosophy",
       "Evolution & Genetics",
-      "Comics & Graphic Novels"
+      "Comics & Graphic Novels",
+      "Psychology"
     ],
     "coverUrl": "https://media.about-clay.com/covers/375634.jpg"
   },
@@ -580,13 +580,13 @@
       "History",
       "Civilization",
       "Sociology",
-      "Kontinent - Gesellschaft - Entwicklung - Umweltfaktor - Vor- und Frühgeschichte",
+      "Anthropology",
       "reference",
       "social science",
-      "General",
-      "Classics",
+      "Kontinent - Gesellschaft - Entwicklung - Umweltfaktor - Vor- und Frühgeschichte",
       "Antiques & Collectibles",
-      "War"
+      "General",
+      "Classics"
     ],
     "coverUrl": "https://media.about-clay.com/covers/427440.jpg"
   },
@@ -597,11 +597,12 @@
     "author": "Jonathan Franzen",
     "authorSort": "Jonathan Franzen",
     "tags": [
+      "Literary Fiction",
       "Contemporary",
       "adult",
-      "Literary Fiction",
-      "City and town life",
-      "Family"
+      "Family",
+      "Juvenile Nonfiction",
+      "Classics"
     ],
     "coverUrl": "https://media.about-clay.com/covers/429919.jpg"
   },
