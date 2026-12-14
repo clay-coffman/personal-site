@@ -986,12 +986,12 @@
       "non-fiction",
       "american-history",
       "Historical",
-      "Classics",
+      "[\"History\"",
       "\"non-fiction\"",
       "\"american-history\"",
       "\"Historical\"]",
-      "[\"History\"",
-      "War"
+      "Classics",
+      "History | Biographies & Memoirs"
     ],
     "coverUrl": "https://media.about-clay.com/covers/295243.jpg"
   }
