@@ -86,9 +86,9 @@
       "Psychology",
       "Business",
       "Business & Economics",
-      "Career Success",
-      "Philosophy",
       "Decision-Making & Problem Solving",
+      "Philosophy",
+      "Career Success",
       "Business & Careers",
       "Self-Help",
       "Education",
@@ -211,11 +211,12 @@
     "authorSort": "Edmund Morris",
     "tags": [
       "Biography",
-      "Classics",
       "War",
       "History",
-      "Biography & Autobiography",
-      "Politics"
+      "Classics",
+      "Politics",
+      "History | Biographies & Memoirs",
+      "Biography & Autobiography"
     ],
     "coverUrl": "https://media.about-clay.com/covers/234421.jpg"
   },
@@ -363,21 +364,22 @@
     "coverUrl": "https://media.about-clay.com/covers/253369.jpg"
   },
   {
-    "id": 485999,
-    "title": "The beginning of infinity explanations that transform the world",
-    "slug": "the-beginning-of-infinity-explanations-that-transform-the-world-2011",
+    "id": 382098,
+    "title": "The beginning of infinity",
+    "slug": "the-beginning-of-infinity",
     "author": "David Deutsch",
     "authorSort": "David Deutsch",
     "tags": [
       "Science",
       "Philosophy",
-      "Maths",
+      "non-fiction",
+      "Physics",
       "History",
       "World",
-      "Physics",
-      "non-fiction"
+      "Maths",
+      "Explanation"
     ],
-    "coverUrl": "https://media.about-clay.com/covers/485999.jpg"
+    "coverUrl": "https://media.about-clay.com/covers/382098.jpg"
   },
   {
     "id": 442622,
@@ -469,10 +471,9 @@
     "author": "Seneca",
     "authorSort": "Seneca",
     "tags": [
-      "Classics",
       "Philosophy",
+      "Classics",
       "Personal Growth",
-      "Literary Collections",
       "Self-Help"
     ],
     "coverUrl": "https://media.about-clay.com/covers/427414.jpg"
