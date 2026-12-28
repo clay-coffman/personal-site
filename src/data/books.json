@@ -67,12 +67,12 @@
     "authorSort": "John Steinbeck",
     "tags": [
       "Classics",
-      "Adventure",
-      "General",
-      "Biography",
-      "Authors",
       "Memoir",
-      "United States"
+      "General",
+      "Authors",
+      "United States",
+      "Biography",
+      "Adventure"
     ],
     "coverUrl": "https://media.about-clay.com/covers/382934.jpg"
   },
@@ -931,8 +931,8 @@
     "authorSort": "Cormac McCarthy",
     "tags": [
       "Western",
-      "Classics",
       "Historical Fiction",
+      "Classics",
       "Literary Fiction",
       "Adventure",
       "Travel",
