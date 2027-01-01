@@ -83,6 +83,45 @@ async function fetchAlbum() {
   return res.json();
 }
 
+/**
+ * List the album's assets. Immich 3 no longer includes them in the album
+ * response, so they come from the search endpoint, a page at a time. The
+ * filter matches what Immich counts in the album's `assetCount`.
+ */
+async function fetchAlbumAssets() {
+  const assets = [];
+  let cursor;
+  do {
+    const res = await fetch(`${IMMICH_BASE}/api/search/metadata`, {
+      method: "POST",
+      headers: {
+        "x-api-key": IMMICH_API_KEY,
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        filter: {
+          albumIds: { any: [IMMICH_ALBUM_ID] },
+          visibility: { in: ["timeline", "archive"] },
+          trashedAt: { eq: null },
+        },
+        withExif: true,
+        size: 250,
+        ...(cursor ? { cursor } : {}),
+      }),
+    });
+    if (!res.ok) {
+      throw new Error(
+        `immich album search failed: ${res.status} ${await res.text()}`,
+      );
+    }
+    const { assets: page } = await res.json();
+    assets.push(...page.items);
+    cursor = page.nextCursor;
+  } while (cursor);
+  return assets;
+}
+
 async function uploadAssetToR2(assetId, filename) {
   const url = `${IMMICH_BASE}/api/assets/${assetId}/thumbnail?size=preview`;
   const res = await fetch(url, { headers: { "x-api-key": IMMICH_API_KEY } });
@@ -117,7 +156,15 @@ function isRawAsset(asset) {
 
 console.log(`fetching album ${IMMICH_ALBUM_ID}`);
 const album = await fetchAlbum();
-const allImages = (album.assets || []).filter(
+const assets = await fetchAlbumAssets();
+// Photos missing from this list are deleted from R2 below, so never continue
+// with a list that is incomplete.
+if (assets.length !== album.assetCount) {
+  throw new Error(
+    `album reports ${album.assetCount} assets but Immich listed ${assets.length}; nothing changed`,
+  );
+}
+const allImages = assets.filter(
   (a) => String(a.type).toUpperCase() === "IMAGE",
 );
 const albumAssets = allImages.filter((a) => !isRawAsset(a));
@@ -179,6 +226,10 @@ photos.sort((a, b) => {
   if (bt == null) return -1;
   return bt - at;
 });
+
+if (photos.length === 0) {
+  throw new Error("album has no publishable photos; nothing deleted");
+}
 
 if (!DRY_RUN) {
   const validIds = new Set(photos.map((p) => `${p.id}.jpg`));

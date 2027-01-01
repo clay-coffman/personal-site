@@ -44,7 +44,7 @@ Env (all required):
 The script compares new JSON against the committed copy before committing, and
 pushes with a bot identity.
 
-On the server (`cloud-hil-1`), the script runs daily via
+On the server (`home-1`), the script runs daily via
 `personal-site-sync-books.timer`. The repo is cloned at `/opt/personal-site`;
 push auth is a per-repo SSH deploy key at `/root/.ssh/personal_site_deploy`
 (write access) used via the `github-personal-site` Host alias in
@@ -56,9 +56,12 @@ The `/photos` page reads `src/data/photos.json`. Asset bytes are *not* committed
 they live in R2 bucket `personal-site-photos`, served at `https://media.about-clay.com`.
 `scripts/sync-photos.mjs` fetches a curated Immich album (by UUID), mirrors new
 web-sized JPEGs to R2 via `rclone rcat`, orphan-cleans R2 objects no longer in the
-album, and writes the metadata JSON.
+album, and writes the metadata JSON. It needs Immich 3.2 or later (the album's
+assets come from `POST /api/search/metadata`; the API key needs `album.read`,
+`asset.read` and `asset.view`) and stops without changing anything when the
+album is empty or the asset list is incomplete.
 
-Env vars on cloud-hil-1: `IMMICH_API_KEY`, `IMMICH_API_URL`, `IMMICH_ALBUM_ID`,
+Env vars on home-1: `IMMICH_API_KEY`, `IMMICH_API_URL`, `IMMICH_ALBUM_ID`,
 `R2_PHOTOS_REMOTE`, `R2_PHOTOS_PUBLIC_URL`. Runs daily via
 `personal-site-sync-photos.timer`.
 
