@@ -11,19 +11,11 @@ export interface Project {
   title: string;
   description: string;
   url: string;
-  language?: string;
-  eyebrow?: string;
-  featured?: boolean;
-  metadata?: string[];
-  status?: string;
-  quote?: string;
-  terminal?: string;
 }
 
 export interface Education {
   institution: string;
   credential: string;
-  year: string;
 }
 
 export interface ProfileData {
@@ -33,9 +25,9 @@ export interface ProfileData {
   experiences: Experience[];
   projects: Project[];
   education: Education[];
-  skills: Record<string, string[]>;
   social: {
     linkedin: string;
+    x: string;
     github: string;
   };
 }
@@ -44,194 +36,120 @@ export const profileData: ProfileData = {
   name: "Clay Coffman",
   location: "Salt Lake City, Utah",
   email: "contact@clay21.mozmail.com",
+  // Keep in step with LinkedIn: same roles, dates and wording.
   experiences: [
     {
       company: "CarePilot",
-      role: "Principal Product Engineer, AI",
-      period: "May 2026 - Present",
+      role: "Head of Product",
+      period: "Jan 2027 - Present",
       description:
-        "Building AI-native clinical workflow software at CarePilot, focused on the AI clinician co-worker product.",
+        "I was an early investor in CarePilot before joining the team as a product engineer in 2026. I now lead product. We're building AI to give clinicians more time to practice medicine.",
       url: "https://www.carepilot.com",
     },
     {
-      company: "Steady Grade Studios",
-      role: "Founder/Engineer",
-      period: "Jan 2026 - Present",
+      company: "CarePilot",
+      role: "Principal Product Engineer, AI",
+      period: "May 2026 - Jan 2027",
       description:
-        "Steady Grade builds and operates SaaS companies. Also doing some occasional consulting/contract work. Our first project, PrePA Navigator, launched in March 2026.",
-      url: "https://steadygrade.studio",
+        "Worked on CarePilot's AI clinician assistant, building tools to automate administrative work inside the EHR.",
+      url: "https://www.carepilot.com",
     },
     {
-      company: "Student",
+      company: "Career break",
       role: "",
-      period: "Fall 2024 - Spring 2026",
+      period: "Oct 2024 - May 2026",
       description:
-        "Always wanted to go back and learn more about hardware/low-level systems and take more math and physics. Did a second degree in CS at Oregon State, focused on hardware/systems-programming and networking.",
+        "After TradeFoundry, I took some time off to travel and pursue a few personal interests.",
     },
     {
-      company: "Due Diligence Consulting",
+      company: "Angel investing",
       role: "",
-      period: "2022 - Present",
+      period: "2021 - Present",
       description:
-        "I have helped venture funds and other investors evaluate potential investments.",
-      ongoing: true,
-    },
-    {
-      company: "Angel Investing",
-      role: "",
-      period: "2022 - Present",
-      description: "CarePilot, Harmony.ai, ReNFT, Cabin Labs",
+        "I've written a few small checks over the years, including CarePilot (formerly DocuCare), Harmonic, and Future Scouts.",
       ongoing: true,
     },
     {
       company: "TradeFoundry",
-      role: "Co-founder/CEO",
-      period: "October 2022 - July 2024",
+      role: "Co-founder & CEO",
+      period: "Oct 2022 - Jul 2024",
       description:
-        "TradeFoundry was an AI-powered recruiting platform we built to help connect young Americans with apprenticeships in the skilled trades. The business was acquired in 2024.",
+        "TradeFoundry was an AI-powered recruiting platform that helped young people find apprenticeships and jobs in the skilled trades. Acquired in July 2024.",
     },
     {
       company: "CryptoSlam",
       role: "Chief Product Officer",
-      period: "November 2021 - August 2022",
+      period: "Nov 2021 - Aug 2022",
       description:
-        "Multi-chain NFT market data aggregator. Joined as part of a $10m venture round to help build out the product and engineering orgs.",
+        "Led product at CryptoSlam, a multi-chain NFT data and analytics platform.",
     },
     {
-      company: "Zego (Powered By PayLease)",
+      company: "Zego (Powered by PayLease)",
       role: "Director of Product Management",
-      period: "May 2019 - July 2020",
+      period: "May 2019 - Jul 2020",
       description:
-        'Rolled over as a Director of Product Management after Zego was acquired by PayLease. Was in charge of running the Resident Experience products post-acquisition. PayLease was rebranded as Zego after our acquisition... hence "Zego (Powered by PayLease)".',
+        "Following PayLease's acquisition of Zego, I led product for the resident experience business.",
     },
     {
       company: "Zego",
-      role: "Co-founder/Head of Product",
-      period: "January 2017 - May 2019",
+      role: "Co-founder & Head of Product",
+      period: "Jan 2017 - May 2019",
       description:
-        "Proptech startup that I co-founded and helped scale. We built an IoT device management platform for multifamily owners/operators, as well as a resident engagement app. Participated in Techstars Kansas City (2017). Acquired by Paylease, a Vista Equity Partners co. in 2019.",
+        "Zego was a software platform that helped multifamily property managers manage smart home devices and communicate with residents. Techstars Kansas City, 2017. Acquired by PayLease, a Vista Equity Partners portfolio company, in May 2019.",
     },
     {
       company: "Brightergy",
       role: "Sales Process Manager/Product Manager",
-      period: "January 2016 - January 2017",
+      period: "Jan 2016 - Jan 2017",
       description:
-        "Commercial solar installer. Initially worked in sales, transitioned into product role to help launch Brighterlink building management product.",
+        "Transitioned from sales into product management, helping launch BrighterLink, a commercial building energy management platform.",
     },
     {
       company: "Sungevity",
       role: "Solar Consultant",
-      period: "July 2015 - January 2016",
+      period: "Jul 2015 - Jan 2016",
       description:
         "I sold solar panels to consumers all over the country. If you owned a roof in Southern California in 2016 I probably called you.",
-    },
-    {
-      company: "PerfectMind Software",
-      role: "Business Development",
-      period: "January 2015 - July 2015",
-      description:
-        "I cold-called martial arts and yoga studios to sell them an out-dated CRM software. It was tough.",
     },
   ],
   projects: [
     {
       title: "cctop",
       description:
-        "btop-style terminal dashboard for monitoring Claude Code instances across tmux sessions in real time. Hooks capture lifecycle events into SQLite; the TUI polls and renders a live feed.",
+        "A terminal dashboard for watching several AI coding sessions at once.",
       url: "https://github.com/clay-coffman/cctop",
-      language: "TypeScript",
-      eyebrow: "featured / workflow tool",
-      featured: true,
-      metadata: ["TypeScript", "Bun", "Python", "SQLite (WAL)", "tmux"],
-      status: "in use",
-      terminal: `┌─ cctop ─── Active: 3 │ Sessions: 12 │ Rate: 42/min ─────┐
-├─ Activity (5m) ─────────────── 847 events  peak: 18/min ┤
-│ ▁▂▃▅█▇▃▁▂▄▇█▅▃▂▁▂▃▅▇█▇▅▃▂▁▂▃▄▅▆▇▆▅▃▂▁▂▃▄▅▆▇▆▅▃▂▁▂▃▅▆▇█ │
-├─ Sessions ──────────────────────────────────────────────┤
-│▸ ● dev:0.1   ~/pa-apply   running: Bash    12m 30s   2s │
-│  ● work:1.0  ~/cctop      ran: Write        5m 12s  15s │
-│  ○ api:2.1   ~/backend    idle              1h 5m    3m │
-├─ Event Feed ────────────────────────────────────────────┤
-│ 14:32:05  🔧 abc12345  Bash    npm test                 │
-│ 14:32:08  💬 def45678  —       "Refactor the auth..."   │
-│ 14:32:12  🛑 ghi90123  —       reason: exit             │
-└─────────────────────────────────────────────────────────┘`,
     },
     {
       title: "cc-notify",
       description:
-        "Desktop notifications for Claude Code hooks, built for running multiple agents across tmux windows and git worktrees.",
+        "Desktop notifications that tell me when a coding agent needs my attention.",
       url: "https://github.com/clay-coffman/cc-notify",
-      language: "Shell",
-      eyebrow: "workflow tool",
-      metadata: ["Shell", "Claude Code hooks", "Linux/KDE", "notify-send", "jq"],
-      status: "in use",
     },
     {
       title: "dotfiles",
-      description:
-        "Portable Fedora/dev-server environment managed with chezmoi, covering shell, editor, terminal, tmux, and remote host config.",
+      description: "My development setup, kept portable across machines.",
       url: "https://github.com/clay-coffman/dotfiles",
-      language: "Lua",
-      eyebrow: "dev environment",
-      metadata: ["Lua", "chezmoi", "tmux", "neovim", "Fedora"],
-      status: "in use",
     },
     {
       title: "personal-site",
       description:
-        "Static Astro site for essays, books, photos, and notes. Bookshelf syncs from Hardcover, photos from an Immich album, with assets mirrored to R2.",
+        "This site. The bookshelf and photos update themselves from my library and photo album.",
       url: "https://github.com/clay-coffman/personal-site",
-      language: "TypeScript",
-      eyebrow: "site infrastructure",
-      metadata: ["Astro", "TypeScript", "Cloudflare Pages", "R2"],
-      status: "in use",
     },
   ],
   education: [
     {
-      institution: "Oregon State University",
-      credential: "B.S. Computer Science",
-      year: "2026",
-    },
-    {
       institution: "University of British Columbia",
       credential: "B.A. Psychology",
-      year: "2015",
     },
     {
-      institution: "Corporate Finance Institute",
-      credential:
-        "Financial Modeling and Valuation Analyst (FMVA) Certificate",
-      year: "",
-    },
-    {
-      institution: "Pragmatic Marketing Institute",
-      credential: "PMC Level IV",
-      year: "",
-    },
-    {
-      institution: "Dribbble Education",
-      credential: "UI Design 101",
-      year: "",
+      institution: "Oregon State University",
+      credential: "B.S. Computer Science",
     },
   ],
-  skills: {
-    Languages: ["Python", "TypeScript", "C/C++", "Lua"],
-    Web: ["Astro", "Node", "PostgreSQL", "Cloudflare"],
-    Systems: [
-      "Linux",
-      "Docker",
-      "Bun",
-      "SQLite",
-      "tmux",
-      "Neovim",
-      "chezmoi",
-    ],
-    "AI workflows": ["Claude Code", "git worktrees", "hooks"],
-  },
   social: {
     linkedin: "https://www.linkedin.com/in/claymcoffman/",
+    x: "https://x.com/claymcoffman",
     github: "https://github.com/clay-coffman",
   },
 };

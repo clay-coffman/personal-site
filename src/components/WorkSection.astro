@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { experiences, count = 4 } = Astro.props;
-const recent = experiences.filter((e) => !e.ongoing).slice(0, count);
+const recent = experiences.filter((e) => !e.ongoing && e.role).slice(0, count);
 ---
 
 <section aria-labelledby="work">

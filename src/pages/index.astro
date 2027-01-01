@@ -2,7 +2,6 @@
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import HeroSection from "~/components/HeroSection.astro";
 import WorkSection from "~/components/WorkSection.astro";
-import ProjectsSection from "~/components/ProjectsSection.astro";
 import BooksSection from "~/components/BooksSection.astro";
 import PhotosSection from "~/components/PhotosSection.astro";
 import { profileData } from "~/data/profile";
@@ -10,14 +9,12 @@ import { profileData } from "~/data/profile";
 
 <BaseLayout
   title="Clay Coffman"
-  description="Personal site for Clay Coffman: what I've built, what I'm learning, books I keep coming back to, and photos."
+  description="Clay Coffman leads product at CarePilot, building AI for clinicians. Previously co-founded Zego and TradeFoundry."
 >
   <div class="flex flex-col gap-16 max-sm:gap-12 [&>hr]:m-0">
     <HeroSection profile={profileData} />
     <hr />
     <WorkSection experiences={profileData.experiences} />
-    <hr />
-    <ProjectsSection projects={profileData.projects} />
     <hr />
     <BooksSection />
     <hr />

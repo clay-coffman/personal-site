@@ -99,7 +99,6 @@ src/
 │   ├── index.astro          homepage
 │   ├── bookshelf.astro
 │   ├── experience.astro
-│   ├── homelab.astro
 │   ├── photos.astro
 │   ├── projects.astro
 │   ├── subscribe.astro
@@ -157,9 +156,14 @@ icons/                       source SVGs for the sprite sheet
 - **SEO**: every page goes through `BaseLayout.astro`, which enforces `title`
   and `description` props at the type level. Canonical, OG, Twitter, and
   sitemap are handled there.
+- **Positioning**: the site presents Clay as Head of Product at CarePilot.
+  `src/data/profile.ts` mirrors LinkedIn (roles, dates, wording); change both
+  together. Projects is one plain page linked from the footer, not the nav.
+  There is no Homelab page; `homelab.json` and its sync script remain unused.
 - **Writing**: the `/writing` pages and RSS still build, but nothing links to
-  them while there is little writing. Re-add "Writing" to `SiteHeader.astro`
-  when that changes.
+  them until there is a post on healthcare or AI in medicine. A post with
+  `unlisted: true` is built at its address and left out of the listing and
+  RSS. Re-add "Writing" to `SiteHeader.astro` with the first such post.
 - **Blog**: drafts (`draft: true` in frontmatter) are visible in dev, hidden
   in prod. RSS at `/rss.xml`. Syntax highlighting via Shiki dual-theme.
 - **Fonts**: self-hosted via `@fontsource` packages, imported in

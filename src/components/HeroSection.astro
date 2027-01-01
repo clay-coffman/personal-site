@@ -11,16 +11,14 @@ const { profile } = Astro.props;
 
 <section class="pb-4">
   <p class="text-lede m-0 sm:pl-[8%]">
-    My corner of the internet for <a href="/experience">what I've built</a>,{" "}
-    <a href="/projects">what I'm learning</a>, <a href="/bookshelf">books</a>{" "}
-    I keep coming back to, and <a href="/photos">photos</a> from wherever I've
-    been wandering.
+    I lead product at <a href="https://www.carepilot.com" {...externalLink}>CarePilot</a>,
+    where we're building AI for clinicians.
   </p>
 
   <p class="mt-12 mb-0 text-ink-soft max-sm:mt-9">
-    I live in {profile.location.split(",")[0]}. These days I'm building AI for
-    clinical work at <a href="https://www.carepilot.com" {...externalLink}>CarePilot</a>,{" "}
-    and running <a href="https://steadygrade.studio" {...externalLink}>Steady Grade Studios</a>,
-    a small studio that builds and operates software businesses.
+    Before that I co-founded <a href="/experience">two software companies</a>,
+    Zego and TradeFoundry, both since acquired. I live in {profile.location.split(",")[0]}:
+    indoors professionally, outdoors otherwise. I keep my <a href="/bookshelf">books</a>{" "}
+    and <a href="/photos">photos</a> here too.
   </p>
 </section>

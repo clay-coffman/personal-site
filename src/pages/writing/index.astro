@@ -5,7 +5,7 @@ import PageIntro from "~/components/PageIntro.astro";
 import SubscribeForm from "~/components/SubscribeForm.astro";
 
 const posts = (
-  await getCollection("blog", ({ data }) => !data.draft || import.meta.env.DEV)
+  await getCollection("blog", ({ data }) => !data.unlisted && (!data.draft || import.meta.env.DEV))
 ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "long" });
@@ -13,7 +13,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month:
 
 <BaseLayout
   title="Writing · Clay Coffman"
-  description="Writing on software, systems, and whatever else I'm thinking about."
+  description="Writing on healthcare, AI, and the business of medicine."
 >
   <PageIntro title="Writing" />
   {

@@ -3,8 +3,10 @@ import { profileData } from "~/data/profile";
 
 const year = new Date().getFullYear();
 const links = [
+  { label: "Projects", href: "/projects" },
   { label: "Email", href: `mailto:${profileData.email}` },
   { label: "LinkedIn", href: profileData.social.linkedin, external: true },
+  { label: "X", href: profileData.social.x, external: true },
   { label: "GitHub", href: profileData.social.github, external: true },
 ];
 ---

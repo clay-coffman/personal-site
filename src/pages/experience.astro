@@ -20,8 +20,8 @@ const groups: { title?: string; items: Experience[] }[] = [
 >
   <PageIntro title="Experience">
     <p>
-      Mostly early-stage companies: two I co-founded and sold, product
-      leadership in between, and now hands-on engineering again.
+      Mostly early-stage software companies: two that I co-founded and sold,
+      and now CarePilot, where I lead product.
     </p>
   </PageIntro>
 
@@ -53,7 +53,7 @@ const groups: { title?: string; items: Experience[] }[] = [
       {
         education.map((e) => (
           <li class="grid gap-x-8 gap-y-0.5 sm:grid-cols-[9.5rem_1fr]">
-            <div class="text-label pt-1 text-muted">{e.year}</div>
+            <div class="max-sm:hidden" />
             <div>
               <div>{e.institution}</div>
               <div class="text-small text-ink-soft">{e.credential}</div>

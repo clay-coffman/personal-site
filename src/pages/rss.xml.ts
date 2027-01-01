@@ -3,10 +3,10 @@ import { getCollection } from "astro:content";
 import type { APIContext } from "astro";
 
 export async function GET(context: APIContext) {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  const posts = await getCollection("blog", ({ data }) => !data.draft && !data.unlisted);
   return rss({
     title: "Clay Coffman",
-    description: "Writing on software, systems, and whatever else.",
+    description: "Writing on healthcare, AI, and the business of medicine.",
     site: context.site ?? "https://about-clay.com",
     items: posts
       .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
