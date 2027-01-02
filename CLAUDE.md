@@ -61,6 +61,8 @@ assets come from `POST /api/search/metadata`; the API key needs `album.read`,
 `asset.read` and `asset.view`) and stops without changing anything when the
 album is empty or the asset list is incomplete. RAW files are published as
 Immich's JPEG preview, unless the album also has a developed JPEG of that shot.
+`public/photos-edited/{id}.jpg` overrides a RAW preview with an edited version
+(`src/data/photos.ts`); it stops applying once the album has a developed JPEG.
 
 Env vars on home-1: `IMMICH_API_KEY`, `IMMICH_API_URL`, `IMMICH_ALBUM_ID`,
 `R2_PHOTOS_REMOTE`, `R2_PHOTOS_PUBLIC_URL`. Runs daily via
