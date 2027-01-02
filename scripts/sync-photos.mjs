@@ -154,6 +154,20 @@ function isRawAsset(asset) {
   return mime.startsWith("image/x-");
 }
 
+/**
+ * Whether two assets are the same shot. Exports can carry a different time
+ * zone, so capture times that differ by whole hours also match.
+ */
+function isSameShot(a, b) {
+  const at = Date.parse(a.exifInfo?.dateTimeOriginal ?? "");
+  const bt = Date.parse(b.exifInfo?.dateTimeOriginal ?? "");
+  if (Number.isNaN(at) || Number.isNaN(bt)) return false;
+  const HOUR = 3_600_000;
+  const diff = Math.abs(at - bt);
+  const offHour = Math.min(diff % HOUR, HOUR - (diff % HOUR));
+  return diff < 15 * HOUR && offHour < 1000;
+}
+
 console.log(`fetching album ${IMMICH_ALBUM_ID}`);
 const album = await fetchAlbum();
 const assets = await fetchAlbumAssets();
@@ -167,11 +181,17 @@ if (assets.length !== album.assetCount) {
 const allImages = assets.filter(
   (a) => String(a.type).toUpperCase() === "IMAGE",
 );
-const albumAssets = allImages.filter((a) => !isRawAsset(a));
+// RAW files are published as the JPEG preview Immich makes of them, unless the
+// album also holds a developed JPEG of the same shot.
+const developed = allImages.filter((a) => !isRawAsset(a));
+const albumAssets = allImages.filter(
+  (a) => !isRawAsset(a) || !developed.some((d) => isSameShot(a, d)),
+);
 const skippedRaw = allImages.length - albumAssets.length;
+const publishedRaw = albumAssets.length - developed.length;
 console.log(
   `  album "${album.albumName}" → ${albumAssets.length} image assets` +
-    (skippedRaw ? ` (skipped ${skippedRaw} RAW)` : ""),
+    ` (${publishedRaw} from RAW; skipped ${skippedRaw} RAW with a developed copy)`,
 );
 
 let existingR2 = new Set();
@@ -182,8 +202,9 @@ if (!DRY_RUN) {
 
 const photos = [];
 for (const asset of albumAssets) {
-  const width = asset.exifInfo?.exifImageWidth;
-  const height = asset.exifInfo?.exifImageHeight;
+  // asset.width/height are upright; the EXIF pair ignores camera rotation.
+  const width = asset.width ?? asset.exifInfo?.exifImageWidth;
+  const height = asset.height ?? asset.exifInfo?.exifImageHeight;
   if (!width || !height) {
     console.warn(
       `  skipping ${asset.id} (${asset.originalFileName || ""}): missing dimensions`,

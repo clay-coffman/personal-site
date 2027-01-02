@@ -59,7 +59,8 @@ web-sized JPEGs to R2 via `rclone rcat`, orphan-cleans R2 objects no longer in t
 album, and writes the metadata JSON. It needs Immich 3.2 or later (the album's
 assets come from `POST /api/search/metadata`; the API key needs `album.read`,
 `asset.read` and `asset.view`) and stops without changing anything when the
-album is empty or the asset list is incomplete.
+album is empty or the asset list is incomplete. RAW files are published as
+Immich's JPEG preview, unless the album also has a developed JPEG of that shot.
 
 Env vars on home-1: `IMMICH_API_KEY`, `IMMICH_API_URL`, `IMMICH_ALBUM_ID`,
 `R2_PHOTOS_REMOTE`, `R2_PHOTOS_PUBLIC_URL`. Runs daily via
